@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周口富士康工资计算器 By HAISNAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            important: true,
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF8F0',
+                        cocoa: '#4A4A4A',
+                        rose: '#E91E63'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream min-h-screen py-4 px-4 sm:py-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-cocoa mb-2">周口富士康工资计算器</h1>
+            <p class="text-sm sm:text-base text-gray-600">举世无双蔡总专用</p>
+        </header>
+
+        <div class="bg-white rounded-lg shadow-lg p-4 sm:p-6 mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa mb-4 border-b-2 border-rose pb-2">输入信息</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">底薪（元）*</label>
+                    <input type="number" id="baseSalary" value="4000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">月度固定补贴（元）</label>
+                    <input type="number" id="monthlyAllowance" value="500" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">G1加班时长（小时）*</label>
+                    <input type="number" id="g1Hours" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                    <p class="text-xs text-gray-500 mt-1">工作日加班 1.5倍</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">G2加班时长（小时）*</label>
+                    <input type="number" id="g2Hours" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                    <p class="text-xs text-gray-500 mt-1">休息日加班 2倍</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">G3加班时长（小时）*</label>
+                    <input type="number" id="g3Hours" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                    <p class="text-xs text-gray-500 mt-1">节假日加班 3倍</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">月度绩效（元）</label>
+                    <input type="number" id="performance" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-cocoa mb-1">住宿扣除金额（元）*</label>
+                    <input type="number" id="housingDeduction" value="300" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose focus:border-transparent transition">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-4 sm:p-6 mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa mb-4 border-b-2 border-rose pb-2">薪资明细</h2>
+            <div class="space-y-2 text-sm sm:text-base">
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">小时薪资基数</span>
+                    <span class="font-semibold text-cocoa" id="hourlyRate">0.00</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">G1加班费（1.5倍）</span>
+                    <span class="font-semibold text-cocoa" id="g1Pay">0.00</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">G2加班费（2倍）</span>
+                    <span class="font-semibold text-cocoa" id="g2Pay">0.00</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">G3加班费（3倍）</span>
+                    <span class="font-semibold text-cocoa" id="g3Pay">0.00</span>
+                </div>
+                <div class="flex justify-between py-3 bg-gray-50 px-3 rounded-lg mt-2">
+                    <span class="font-bold text-cocoa">税前应发工资总额</span>
+                    <span class="font-bold text-rose text-lg" id="grossSalary">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-4 sm:p-6 mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa mb-4 border-b-2 border-rose pb-2">五险一金明细</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-cocoa mb-3 text-center bg-gray-100 py-2 rounded">个人扣除</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">养老保险（8%）</span>
+                            <span class="text-cocoa" id="personalPension">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">医疗保险（2%）</span>
+                            <span class="text-cocoa" id="personalMedical">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">失业保险（0.3%）</span>
+                            <span class="text-cocoa" id="personalUnemployment">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">住房公积金（5%）</span>
+                            <span class="text-cocoa" id="personalHousing">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-t-2 border-rose mt-2 pt-2">
+                            <span class="font-bold text-cocoa">个人扣除合计</span>
+                            <span class="font-bold text-rose" id="totalPersonal">0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-cocoa mb-3 text-center bg-gray-100 py-2 rounded">公司缴纳</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">养老保险（16%）</span>
+                            <span class="text-cocoa" id="companyPension">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">医疗保险（8.6%）</span>
+                            <span class="text-cocoa" id="companyMedical">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">失业保险（0.7%）</span>
+                            <span class="text-cocoa" id="companyUnemployment">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">工伤保险（0.2%）</span>
+                            <span class="text-cocoa" id="companyInjury">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-gray-700">住房公积金（5%）</span>
+                            <span class="text-cocoa" id="companyHousing">0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-t-2 border-rose mt-2 pt-2">
+                            <span class="font-bold text-cocoa">公司缴纳合计</span>
+                            <span class="font-bold text-rose" id="totalCompany">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-4 sm:p-6 mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa mb-4 border-b-2 border-rose pb-2">扣除项明细</h2>
+            <div class="space-y-2 text-sm sm:text-base">
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">住宿扣除金额</span>
+                    <span class="font-semibold text-cocoa" id="housingDeductionDisplay">0.00</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-200">
+                    <span class="text-gray-700">个人所得税</span>
+                    <span class="font-semibold text-cocoa" id="incomeTax">0.00</span>
+                </div>
+                <div class="flex justify-between py-3 bg-gray-50 px-3 rounded-lg mt-2">
+                    <span class="font-bold text-cocoa">总扣除金额合计</span>
+                    <span class="font-bold text-rose text-lg" id="totalDeduction">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-rose to-pink-500 rounded-lg shadow-xl p-6 sm:p-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">税后到手工资</h2>
+            <div class="text-5xl sm:text-6xl font-bold text-white" id="netSalary">0.00</div>
+            <p class="text-white text-sm sm:text-base mt-2">元</p>
+        </div>
+
+        <footer class="text-center text-gray-500 text-xs mt-8">
+            <p>计算结果仅供参考，实际以公司发放为准</p>
+        </footer>
+    </div>
+
+    <script>
+        const SOCIAL_BASE_MIN = 3831;
+        const SOCIAL_BASE_MAX = 19155;
+        const HOUSING_BASE_MIN = 2100;
+        const TAX_THRESHOLD = 5000;
+        
+        const taxBrackets = [
+            {limit: 3000, rate: 0.03, deduction: 0},
+            {limit: 12000, rate: 0.10, deduction: 210},
+            {limit: 25000, rate: 0.20, deduction: 1410},
+            {limit: 35000, rate: 0.25, deduction: 2660},
+            {limit: 55000, rate: 0.30, deduction: 4410},
+            {limit: 80000, rate: 0.35, deduction: 7160},
+            {limit: Infinity, rate: 0.45, deduction: 15160}
+        ];
+
+        function getInputs() {
+            return {
+                baseSalary: parseFloat(document.getElementById('baseSalary').value) || 0,
+                monthlyAllowance: parseFloat(document.getElementById('monthlyAllowance').value) || 0,
+                g1Hours: parseFloat(document.getElementById('g1Hours').value) || 0,
+                g2Hours: parseFloat(document.getElementById('g2Hours').value) || 0,
+                g3Hours: parseFloat(document.getElementById('g3Hours').value) || 0,
+                performance: parseFloat(document.getElementById('performance').value) || 0,
+                housingDeduction: parseFloat(document.getElementById('housingDeduction').value) || 0
+            };
+        }
+
+        function calculateSalary() {
+            const inputs = getInputs();
+            const hourlyRate = inputs.baseSalary / 21.75 / 8;
+            const g1Pay = hourlyRate * inputs.g1Hours * 1.5;
+            const g2Pay = hourlyRate * inputs.g2Hours * 2;
+            const g3Pay = hourlyRate * inputs.g3Hours * 3;
+            const grossSalary = inputs.baseSalary + inputs.monthlyAllowance + g1Pay + g2Pay + g3Pay + inputs.performance;
+
+            const socialBase = Math.max(SOCIAL_BASE_MIN, Math.min(inputs.baseSalary, SOCIAL_BASE_MAX));
+            const housingBase = Math.max(HOUSING_BASE_MIN, inputs.baseSalary);
+
+            const personalPension = socialBase * 0.08;
+            const personalMedical = socialBase * 0.02;
+            const personalUnemployment = socialBase * 0.003;
+            const personalHousing = housingBase * 0.05;
+            const totalPersonal = personalPension + personalMedical + personalUnemployment + personalHousing;
+
+            const companyPension = socialBase * 0.16;
+            const companyMedical = socialBase * 0.086;
+            const companyUnemployment = socialBase * 0.007;
+            const companyInjury = socialBase * 0.002;
+            const companyHousing = housingBase * 0.05;
+            const totalCompany = companyPension + companyMedical + companyUnemployment + companyInjury + companyHousing;
+
+            const taxableIncome = grossSalary - totalPersonal - inputs.housingDeduction - TAX_THRESHOLD;
+            let incomeTax = 0;
+            if (taxableIncome > 0) {
+                for (const bracket of taxBrackets) {
+                    if (taxableIncome <= bracket.limit) {
+                        incomeTax = taxableIncome * bracket.rate - bracket.deduction;
+                        break;
+                    }
+                }
+            }
+
+            const totalDeduction = totalPersonal + inputs.housingDeduction + incomeTax;
+            const netSalary = grossSalary - totalDeduction;
+
+            document.getElementById('hourlyRate').textContent = hourlyRate.toFixed(2);
+            document.getElementById('g1Pay').textContent = g1Pay.toFixed(2);
+            document.getElementById('g2Pay').textContent = g2Pay.toFixed(2);
+            document.getElementById('g3Pay').textContent = g3Pay.toFixed(2);
+            document.getElementById('grossSalary').textContent = grossSalary.toFixed(2);
+
+            document.getElementById('personalPension').textContent = personalPension.toFixed(2);
+            document.getElementById('personalMedical').textContent = personalMedical.toFixed(2);
+            document.getElementById('personalUnemployment').textContent = personalUnemployment.toFixed(2);
+            document.getElementById('personalHousing').textContent = personalHousing.toFixed(2);
+            document.getElementById('totalPersonal').textContent = totalPersonal.toFixed(2);
+
+            document.getElementById('companyPension').textContent = companyPension.toFixed(2);
+            document.getElementById('companyMedical').textContent = companyMedical.toFixed(2);
+            document.getElementById('companyUnemployment').textContent = companyUnemployment.toFixed(2);
+            document.getElementById('companyInjury').textContent = companyInjury.toFixed(2);
+            document.getElementById('companyHousing').textContent = companyHousing.toFixed(2);
+            document.getElementById('totalCompany').textContent = totalCompany.toFixed(2);
+
+            document.getElementById('housingDeductionDisplay').textContent = inputs.housingDeduction.toFixed(2);
+            document.getElementById('incomeTax').textContent = incomeTax.toFixed(2);
+            document.getElementById('totalDeduction').textContent = totalDeduction.toFixed(2);
+
+            document.getElementById('netSalary').textContent = netSalary.toFixed(2);
+        }
+
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', calculateSalary);
+        });
+
+        window.addEventListener('load', calculateSalary);
+    </script>
+</body>
+</html>
